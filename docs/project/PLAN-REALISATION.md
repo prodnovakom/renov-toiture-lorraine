@@ -21,9 +21,11 @@ Les adresses actuelles sont conservées pour préserver le référencement.
 | Mentions légales | `/mentions-legales/` | Conserver, texte à actualiser |
 | Politique de confidentialité | `/politique-de-confidentialite/` | Conserver, texte à actualiser |
 | Page 404 | — | À créer |
-| Actualités | `/actualites/` | À décider ; par défaut, rediriger vers l’accueil |
-| Catégorie Actualités | `/category/actualites/` | Même traitement que la page Actualités |
-| Page d’attente | `/coming-soon/` | Ne pas reprendre, rediriger vers l’accueil |
+| Actualités | `/actualites/` | **À décider** : reprise avec de vrais contenus, suppression ou redirection |
+| Catégorie Actualités | `/category/actualites/` | **À décider**, en cohérence avec la page Actualités |
+| Page d’attente | `/coming-soon/` | **À décider** : suppression ou redirection |
+
+Aucune redirection n’est actée pour les trois adresses « à décider », y compris vers l’accueil. Ce choix sera fait avant la mise en ligne, sans intervention serveur d’ici là.
 
 ## Composants
 
@@ -48,7 +50,7 @@ Les informations répétées (téléphone, ancienneté, nombre d’avis, zone) s
 
 1. **Inventaire et documentation** : ce lot.
 2. **Arbitrages** : réponses aux [points à valider](POINTS-A-VALIDER.md), choix des services externes.
-3. **Direction graphique** : maquettes de l’accueil, d’une page de service et des réalisations.
+3. **Direction graphique** : [deux propositions d’accueil](DIRECTIONS-GRAPHIQUES.md) réalisées, choix à faire. Viendront ensuite une page de service et les réalisations dans la direction retenue.
 4. **Socle Astro** : installation, gabarits, composants de structure, traitement des images, données communes.
 5. **Pages principales** : accueil, services, à propos.
 6. **Réalisations et contact** : galerie, avant/après, formulaire, avis.

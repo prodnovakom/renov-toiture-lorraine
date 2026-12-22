@@ -9,6 +9,7 @@ ChatGPT assure le pilotage et les revues. Claude Code réalise le développement
 - `docs/project/BRIEF.md` : synthèse du projet et de l’existant
 - `docs/project/PLAN-REALISATION.md` : arborescence, composants, ordre des lots
 - `docs/project/POINTS-A-VALIDER.md` : incohérences et questions ouvertes
+- `docs/project/DIRECTIONS-GRAPHIQUES.md` : deux propositions d’accueil, choix en attente
 - `docs/project/INVENTAIRE-PAGES.csv` et `docs/project/contenus-existants/` : pages et textes
 - `docs/project/INVENTAIRE-MEDIAS.csv` et `media-sources/` : médias
 
@@ -27,7 +28,7 @@ ChatGPT assure le pilotage et les revues. Claude Code réalise le développement
 - **Contenus existants** : `docs/project/contenus-existants/` est une copie de référence, coquilles comprises. Ne pas la corriger ; les versions corrigées iront dans le futur site.
 - **Photos** : ne pas utiliser d’image de remplacement ni d’image générée. Ne pas modifier `media-sources/` ; produire les versions optimisées ailleurs.
 - **Suivi des médias** : remplir la colonne `emplacement_reutilisation` de `INVENTAIRE-MEDIAS.csv` à chaque photo placée.
-- **URL** : conserver les adresses des pages existantes. Toute adresse supprimée demande une redirection.
+- **URL** : conserver les adresses des pages existantes. Le sort d’une adresse supprimée se décide avec Novakom ; ne pas acter de redirection automatique vers l’accueil.
 - **Site actuel** : lecture seule. Ne pas envoyer le formulaire. Le serveur renvoie des erreurs 429 en cas de requêtes trop rapprochées : espacer les accès.
 - **Avis clients** : ne pas inventer ni recopier d’avis sans validation.
 - **Secrets** : aucun identifiant, mot de passe ou fichier `.env` dans le dépôt.

@@ -1,0 +1,170 @@
+/* Direction A : claire, artisanale et rassurante */
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../assets/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(../assets/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../assets/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(../assets/fonts/alegreya-sans-latin-800-normal.woff2) format("woff2")}
+:root{--fond:#faf8f4;--blanc:#fff;--encre:#2b2f32;--doux:#5a6064;--trait:#dedad2;--rouge:#c33317;--rouge-fonce:#9e2610;--jaune:#fdc300;--cote:max(20px,calc((100vw - 1200px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 19px/1.5 "Alegreya Sans","Gill Sans",Calibri,sans-serif;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%;height:auto;object-fit:cover}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0 0 1em;text-wrap:pretty}
+ul,dl,dd,figure{margin:0;padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+main:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.evitement{position:absolute;left:12px;top:-80px;z-index:30;background:var(--encre);color:#fff;padding:12px 18px}
+.evitement:focus{top:12px}
+.bande{padding:clamp(64px,8vw,112px) var(--cote)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:2px solid var(--rouge);border-radius:6px;background:var(--rouge);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
+.btn:hover{background:var(--rouge-fonce);border-color:var(--rouge-fonce)}
+.btn.clair{background:transparent;color:var(--encre);border-color:var(--encre)}
+.btn.clair:hover{background:var(--encre);color:#fff}
+.btn.jaune{background:var(--jaune);border-color:var(--jaune);color:var(--encre)}
+.btn.jaune:hover{background:#fff;border-color:#fff}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:12px var(--cote);background:var(--fond);border-bottom:1px solid var(--trait)}
+.logo img{width:148px}
+#menu{margin-left:auto}
+#menu>ul{display:flex;gap:26px;align-items:center}
+#menu a,.sous-menu-btn{display:flex;align-items:center;min-height:44px;color:inherit;font-family:inherit;font-size:19px;font-weight:500;line-height:1.2;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+#menu a:hover,.sous-menu-btn:hover{color:var(--rouge)}
+.sous-menu-btn::after{content:"";width:7px;height:7px;margin:-4px 0 0 9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.a-sous-menu{position:relative}
+#sous-menu{display:none;position:absolute;top:100%;left:-20px;width:260px;padding:10px 20px;background:#fff;border:1px solid var(--trait);border-radius:6px;box-shadow:0 14px 30px #2b2f3222}
+.sous-menu-btn[aria-expanded=true]+#sous-menu{display:block}
+.actions{display:flex;align-items:center;gap:20px}
+.tel{font-weight:800;font-size:21px;text-decoration:none;white-space:nowrap}
+.tel:hover{color:var(--rouge)}
+.burger{display:none}
+
+/* Bandeau : la photo reste entière, le texte repose sur un panneau plein */
+.accueil{position:relative;padding-bottom:72px}
+.accueil>img{width:100%;height:min(66vh,620px);min-height:460px;object-position:50% 40%}
+.accueil-texte{position:absolute;left:var(--cote);bottom:0;width:min(590px,calc(100% - 40px));padding:44px 48px 0 0;background:var(--fond)}
+.accueil-texte::before{content:"";position:absolute;inset:0 100% 0 auto;width:50vw;background:inherit}
+h1{font-size:clamp(34px,4.1vw,54px);line-height:1.04}
+.accueil-texte p{margin:18px 0 26px;font-size:23px;color:var(--doux)}
+.boutons{display:flex;flex-wrap:wrap;gap:14px}
+
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 64px;align-items:end;margin-bottom:48px}
+.intro p{margin:0;color:var(--doux)}
+
+/* Prestations */
+#services{padding-top:72px}
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:52px 32px}
+.services li{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}
+.services li:nth-child(-n+2){grid-column:span 3}
+.services img{width:100%;aspect-ratio:4/3;border-radius:6px;margin-bottom:20px}
+.services li:nth-child(-n+2) img{aspect-ratio:16/9}
+.services li:first-child img{object-position:50% 62%}
+.services p{margin:10px 0 12px;color:var(--doux)}
+.services a,.lien{margin-top:auto;padding:8px 0;color:var(--rouge);font-weight:700;text-decoration-thickness:2px;text-underline-offset:5px}
+.services a:hover,.lien:hover{color:var(--encre)}
+
+/* Entreprise */
+.entreprise{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center;background:#fff}
+.entreprise img{width:100%;aspect-ratio:4/5;object-position:58% 50%;border-radius:6px}
+.entreprise .chapeau{margin:22px 0 18px;font-size:23px;line-height:1.35;font-weight:500}
+
+/* Réparer plutôt que remplacer */
+.leitmotiv{display:grid;grid-template-columns:1.1fr 1fr;background:var(--rouge);color:#fff}
+.leitmotiv>div{padding:clamp(56px,7vw,100px) 64px clamp(56px,7vw,100px) var(--cote)}
+.leitmotiv>div>p:first-child{margin:0 0 6px;font-size:23px;font-weight:500}
+.leitmotiv h2{font-size:clamp(38px,5vw,66px);line-height:1;margin-bottom:26px}
+.leitmotiv p:last-child{margin:0}
+.leitmotiv img{width:100%;height:100%}
+
+/* Engagements */
+.engagements{display:grid;grid-template-columns:1fr 2fr;gap:40px 72px}
+.engagements dl{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px}
+.engagements dt{font-size:24px;font-weight:800;line-height:1.15;margin-bottom:8px}
+.engagements dd{color:var(--doux)}
+
+/* Réalisations */
+.realisations{background:#fff}
+.galerie{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;grid-template-rows:auto auto;gap:28px;margin-bottom:44px}
+.galerie figure{display:flex;flex-direction:column}
+.galerie figure:nth-child(2){grid-row:span 2}
+.galerie img{width:100%;aspect-ratio:4/3;border-radius:6px}
+.galerie figure:nth-child(2) img{flex:1;height:0;aspect-ratio:auto}
+.galerie figcaption{padding-top:10px;font-weight:500}
+
+/* Zone */
+.zone{display:grid;grid-template-columns:1fr 2fr;gap:28px 72px}
+.zone p{max-width:62ch}
+.zone ul{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:22px;font-size:26px;font-weight:800;line-height:1.35}
+
+/* Contact et pied de page */
+.contact{display:grid;grid-template-columns:1.2fr auto;gap:36px 72px;align-items:center;padding:clamp(56px,6vw,88px) var(--cote);background:var(--encre);color:#fff}
+.contact p{margin:14px 0 0;max-width:54ch;font-size:21px}
+.contact-actions{display:grid;gap:16px;justify-items:start}
+.grand-tel{font-size:clamp(38px,4.4vw,54px);font-weight:800;line-height:1.1;text-decoration:none;white-space:nowrap}
+.grand-tel:hover{color:var(--jaune)}
+.contact :focus-visible{outline-color:var(--jaune);box-shadow:none}
+footer{padding:64px var(--cote) 32px;font-size:18px}
+.pied{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}
+.pied img{width:170px;margin-bottom:16px}
+.pied h2{font-size:20px;margin-bottom:8px}
+.pied li a{display:inline-block;padding:5px 0;text-decoration:none}
+.pied a:hover{text-decoration:underline}
+.legal{display:flex;flex-wrap:wrap;gap:6px 20px;margin:40px 0 0;padding-top:20px;border-top:1px solid var(--trait);font-size:16px;color:var(--doux)}
+.legal .liens{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 20px}
+.legal a{padding:4px 0}
+.barre-mobile{display:none}
+#avis-prototype{position:fixed;left:50%;bottom:90px;z-index:40;width:max-content;max-width:calc(100% - 32px);transform:translateX(-50%);margin:0;padding:14px 22px;border-radius:6px;background:var(--encre);color:#fff;border:2px solid #fff;visibility:hidden}
+#avis-prototype.visible{visibility:visible}
+
+@media(max-width:1120px){
+  .burger{display:flex;align-items:center;min-height:44px;margin-left:auto;padding:0 18px;border:2px solid var(--encre);border-radius:6px;background:none;color:inherit;font:700 18px/1 "Alegreya Sans",sans-serif;cursor:pointer}
+  .actions{order:-1;margin-left:auto}.logo{order:-2}.burger{margin-left:0}
+  #menu{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 80px);overflow:auto;padding:12px var(--cote) 28px;background:var(--fond);border-bottom:1px solid var(--trait);box-shadow:0 20px 30px #2b2f3222}
+  #menu.ouvert{display:block}
+  #menu>ul{display:block}
+  #menu a,.sous-menu-btn{width:100%;min-height:52px;font-size:21px;border-bottom:1px solid var(--trait)}
+  .sous-menu-btn::after{margin-left:auto;margin-right:6px}
+  #sous-menu{position:static;width:auto;padding:0 0 0 20px;border:0;border-radius:0;box-shadow:none;background:none}
+}
+@media(max-width:860px){
+  .bande{padding-block:60px}
+  .actions{display:none}.burger{margin-left:auto}
+  .accueil{padding:0}
+  .accueil>img{height:auto;min-height:0;aspect-ratio:5/4;object-position:34% 50%}
+  .accueil-texte{position:relative;left:0;width:auto;margin:-36px 20px 0 0;padding:28px 12px 0 20px}
+  .accueil-texte::before{display:none}
+  .accueil-texte p{font-size:21px;margin:14px 0 22px}
+  .intro,.entreprise,.leitmotiv,.engagements,.zone,.contact{grid-template-columns:minmax(0,1fr)}
+  .intro{gap:16px;margin-bottom:32px}
+  .services{gap:44px 24px}
+  .services li,.services li:nth-child(-n+2){grid-column:span 3}
+  .services li:first-child{grid-column:1/-1}
+  .services li img,.services li:nth-child(-n+2) img{aspect-ratio:3/2}
+  .entreprise{gap:32px}.entreprise img{aspect-ratio:5/4;object-position:60% 40%}
+  .leitmotiv>div{padding:56px 20px}.leitmotiv img{aspect-ratio:3/2;height:auto}
+  .galerie{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .galerie figure:first-child{grid-column:1/-1}
+  .galerie figcaption{font-size:18px;line-height:1.25}
+  .pied{grid-template-columns:1fr 1fr}
+  .legal .liens{margin-left:0}
+  footer{padding-bottom:100px}
+  .barre-mobile{position:fixed;inset:auto 0 0;z-index:15;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--rouge);border-top:1px solid #fff}
+  .barre-mobile a{display:flex;align-items:center;justify-content:center;min-height:58px;color:#fff;font-weight:700;font-size:20px;text-decoration:none}
+  .barre-mobile a:first-child{background:var(--encre)}
+  .barre-mobile :focus-visible{outline-color:var(--jaune);outline-offset:-5px;box-shadow:none}
+}
+@media(max-width:560px){
+  .logo img{width:126px}
+  .boutons .btn{width:100%}
+  .services li,.services li:nth-child(-n+2){grid-column:1/-1}
+  .engagements dl{grid-template-columns:minmax(0,1fr);gap:28px}
+  .galerie figure:nth-child(2){grid-row:auto}
+  .galerie figure:nth-child(2) img{flex:none;height:auto;aspect-ratio:4/3}
+  .realisations .btn,.contact .btn{width:100%}.contact-actions{justify-items:stretch}
+}
+@media(max-width:400px){.pied{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

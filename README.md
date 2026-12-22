@@ -4,7 +4,9 @@ Refonte du site [Renov Toiture Lorraine](https://renov-toiture-lorraine.fr/) par
 
 ## État du projet
 
-**Lot 1 terminé : inventaire de l’existant.** Le dépôt contient les textes, les médias et la documentation du site actuel. Il ne contient encore aucun code : Astro n’est pas installé et la direction graphique reste à définir.
+- **Inventaire de l’existant** : terminé.
+- **Direction graphique** : deux propositions d’accueil à départager, voir [DIRECTIONS-GRAPHIQUES.md](docs/project/DIRECTIONS-GRAPHIQUES.md).
+- **Site Astro** : pas commencé.
 
 ## Contenu
 
@@ -17,6 +19,7 @@ Refonte du site [Renov Toiture Lorraine](https://renov-toiture-lorraine.fr/) par
 | [docs/project/INVENTAIRE-PAGES.csv](docs/project/INVENTAIRE-PAGES.csv) | Pages et métadonnées |
 | [docs/project/INVENTAIRE-MEDIAS.csv](docs/project/INVENTAIRE-MEDIAS.csv) | Médias, provenance et usages |
 | [docs/project/contenus-existants/](docs/project/contenus-existants/) | Textes du site actuel, un fichier par page |
+| [design/](design/) | Prototypes HTML/CSS des deux directions |
 | [media-sources/](media-sources/) | Médias récupérés, à ne pas modifier |
 
 ## Branches

@@ -72,5 +72,5 @@ Toutes les photos sont validées et seront conservées. Ces points concernent le
 3. Photos originales, si le client ou Novakom les possède en meilleure définition.
 4. Adresse e-mail qui reçoit les demandes, et affichage ou non de l’adresse postale et d’un e-mail.
 5. Services à conserver : Google Ads, Analytics, Tag Manager, Dexem, Trustindex.
-6. Sort de la page Actualités : suppression avec redirection, ou reprise avec de vrais contenus.
+6. Sort des pages Actualités, catégorie Actualités et `/coming-soon/` : reprise, suppression ou redirection. Rien n’est acté.
 7. Sous-domaine de prévisualisation et accès o2switch, à transmettre hors du dépôt.
