@@ -1,0 +1,5 @@
+---
+interface Props { numero: string; texte: string }
+const { numero, texte } = Astro.props;
+---
+<p class="repere"><i class="carre" aria-hidden="true"></i><span aria-hidden="true">{numero}</span><i class="tiret" aria-hidden="true"></i>{texte}</p>

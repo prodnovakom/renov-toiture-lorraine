@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../media-sources/photos/2025/12/renovtoiturelorraine-toit-neuf.webp';
+import Repere from './Repere.astro';
+import Mots from './Mots.astro';
+const points = ['Des ouvrages soignés', 'Des professionnels à votre écoute', 'Le respect des délais'];
+---
+<section class="approche sombre" aria-labelledby="titre-approche">
+  <div class="conteneur">
+    <Repere numero="00" texte="Notre approche" />
+    <div class="approche-grille" data-mise-en-evidence>
+      <h2 id="titre-approche"><Mots texte="Réparer plutôt que" /> <Mots texte="remplacer." accent /></h2>
+      <p class="approche-texte"><Mots texte="Nous avons à cœur de remettre en état votre toiture. Vous gagnez du temps et gardez la maîtrise de votre budget en évitant un remplacement total de la couverture et de son étanchéité." /></p>
+      <div class="cadre approche-photo" data-masque><Image src={photo} alt="Toiture en tuiles rouges avec rive et gouttière en zinc" widths={[480, 800, 1000]} sizes="(min-width: 1024px) 790px, 92vw" /></div>
+      <ul class="points" data-groupe>{points.map((p) => <li data-montee><i class="carre" aria-hidden="true"></i>{p}</li>)}</ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../media-sources/identite/2025/11/logo-renov-toiture-lorraine-1.webp';
+import { expertises, telephone } from '../data/site';
+import LienFutur from './LienFutur.astro';
+---
+<footer class="pied sombre">
+  <div class="conteneur pied-grille">
+    <Image class="pied-logo" src={logo} alt="Rénov’ Toiture Lorraine" width={166} densities={[1, 2]} />
+    <nav aria-labelledby="pied-services"><h2 id="pied-services">Nos services</h2><ul>{expertises.map((e) => <li><LienFutur page={e.id} ancre="#services">{e.titre}</LienFutur></li>)}</ul></nav>
+    <nav aria-labelledby="pied-entreprise"><h2 id="pied-entreprise">L’entreprise</h2><ul><li><a href="#entreprise">L’entreprise</a></li><li><a href="#realisations">Réalisations</a></li></ul></nav>
+    <div><h2>Contact</h2><a class="pied-tel" href={telephone.lien}><i class="carre" aria-hidden="true"></i>{telephone.affiche}</a><p>Blainville-sur-l’Eau<br />Nancy et alentours</p></div>
+    <ul class="pied-legal"><li><LienFutur page="mentions">Mentions légales</LienFutur></li><li><LienFutur page="confidentialite">Confidentialité</LienFutur></li></ul>
+    <i class="coin bas" aria-hidden="true"></i>
+  </div>
+</footer>

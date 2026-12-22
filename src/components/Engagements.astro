@@ -1,0 +1,17 @@
+---
+import Repere from './Repere.astro';
+const engagements = [
+  ['À votre écoute', 'Nous favorisons la proximité et une écoute proactive, pour tisser une relation de confiance avec chacun de nos clients.'],
+  ['Un travail soigné', 'Tous nos travaux sont effectués dans le respect des standards du métier, pour une finition irréprochable.'],
+  ['Un interlocuteur unique', 'De la conception de votre projet à la livraison du chantier, vous n’avez pas à gérer différents corps de métier.'],
+];
+---
+<section class="engagements clair" aria-labelledby="titre-engagements">
+  <div class="conteneur engagements-grille">
+    <div>
+      <Repere numero="02" texte="Nos engagements" />
+      <h2 id="titre-engagements">Votre habitat, <br />entre <span class="souligne">de bonnes mains.<i class="trait" data-trait aria-hidden="true"></i></span></h2>
+    </div>
+    <ol data-groupe>{engagements.map(([titre, texte], i) => <li data-montee><span class="num" aria-hidden="true">{`0${i + 1}`}</span><h3>{titre}</h3><p>{texte}</p></li>)}</ol>
+  </div>
+</section>

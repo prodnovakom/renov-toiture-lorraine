@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import tuiles from '../../media-sources/photos/2026/01/traitement-de-toiture-apres.webp';
+import bacAcier from '../../media-sources/photos/2026/01/80133762_2928594397174138_6279514264340267008_n.webp';
+import Repere from './Repere.astro';
+import Fleche from './Fleche.astro';
+import LienFutur from './LienFutur.astro';
+const photos = [
+  { src: tuiles, alt: 'Toiture et bardage en tuiles rouges après traitement, avec fenêtres de toit', legende: 'Traitement de toiture', cadrage: '50% 40%' },
+  { src: bacAcier, alt: 'Extension de maison couverte en bac acier rouge', legende: 'Couverture en bac acier', cadrage: '50% 42%' },
+];
+---
+<section id="realisations" class="realisations clair" aria-labelledby="titre-realisations">
+  <div class="conteneur realisations-grille">
+    <div>
+      <Repere numero="03" texte="Nos réalisations" />
+      <h2 id="titre-realisations">Le <span class="insecable">savoir-faire,</span> <br /><span class="souligne">en images.<i class="trait" data-trait aria-hidden="true"></i></span></h2>
+      <LienFutur page="realisations" ancre="#realisations" class="lien">Toutes nos réalisations<Fleche /></LienFutur>
+    </div>
+    <ul data-groupe>
+      {photos.map((p) => (
+        <li><LienFutur page="realisations" ancre="#realisations" class="realisation">
+          <span class="cadre" data-masque><Image src={p.src} alt={p.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 435px, (min-width: 640px) 45vw, 92vw" style={`object-position:${p.cadrage}`} /></span>
+          <span class="legende">{p.legende}<Fleche /></span>
+        </LienFutur></li>
+      ))}
+    </ul>
+  </div>
+</section>

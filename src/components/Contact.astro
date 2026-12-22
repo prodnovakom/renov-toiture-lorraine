@@ -1,0 +1,37 @@
+---
+import { telephone } from '../data/site';
+import Repere from './Repere.astro';
+const champs = [
+  { id: 'nom', titre: 'Nom', type: 'text', auto: 'family-name', erreur: 'Indiquez votre nom.' },
+  { id: 'prenom', titre: 'Prénom', type: 'text', auto: 'given-name', erreur: 'Indiquez votre prénom.' },
+  { id: 'telephone', titre: 'Téléphone', type: 'tel', auto: 'tel', erreur: 'Indiquez un numéro de téléphone valide.' },
+  { id: 'email', titre: 'E-mail', type: 'email', auto: 'email', erreur: 'Indiquez une adresse e-mail valide.' },
+] as const;
+---
+<section id="contact" class="contact clair" aria-labelledby="titre-contact">
+  <div class="conteneur contact-grille">
+    <div>
+      <Repere numero="05" texte="Parlons de votre projet" />
+      <h2 id="titre-contact">Votre projet commence <br />par <span class="souligne">un échange.<i class="trait" data-trait aria-hidden="true"></i></span></h2>
+      <a class="contact-tel" href={telephone.lien}><i class="carre" aria-hidden="true"></i>{telephone.affiche}</a>
+      <p>Rénovation, entretien ou réparation de toiture.</p>
+    </div>
+    <!-- Aucun envoi : le bouton ne devient actif qu’avec JavaScript, pour la validation des champs. -->
+    <form data-formulaire aria-labelledby="titre-contact">
+      {champs.map((c) => (
+        <div class="champ">
+          <label for={c.id}>{c.titre}</label>
+          <input id={c.id} name={c.id} type={c.type} autocomplete={c.auto} required pattern={c.type === 'tel' ? '[+0-9 .\\-\\(\\)]{10,20}' : undefined} aria-describedby={`erreur-${c.id}`} />
+          <p class="erreur" id={`erreur-${c.id}`} data-message={c.erreur}></p>
+        </div>
+      ))}
+      <div class="champ large">
+        <label for="projet">Votre projet <span>(facultatif)</span></label>
+        <textarea id="projet" name="projet" rows="4"></textarea>
+      </div>
+      <button class="btn noir large" type="button" data-envoyer>Demander un devis</button>
+      <p class="retour large" role="status" data-retour></p>
+      <noscript><p class="large">Le formulaire n’est pas encore en service. Appelez-nous au {telephone.affiche}.</p></noscript>
+    </form>
+  </div>
+</section>

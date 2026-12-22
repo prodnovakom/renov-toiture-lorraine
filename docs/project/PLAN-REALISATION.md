@@ -1,6 +1,6 @@
 # Plan de réalisation
 
-Proposition à valider. Elle ne fixe pas la direction graphique.
+Proposition à valider. La direction graphique est décrite dans [DIRECTIONS-GRAPHIQUES.md](DIRECTIONS-GRAPHIQUES.md).
 
 ## Arborescence
 
@@ -48,11 +48,11 @@ Les informations répétées (téléphone, ancienneté, nombre d’avis, zone) s
 
 ## Ordre des lots
 
-1. **Inventaire et documentation** : ce lot.
+1. **Inventaire et documentation** : fait.
 2. **Arbitrages** : réponses aux [points à valider](POINTS-A-VALIDER.md), choix des services externes.
-3. **Direction graphique** : [deux propositions d’accueil](DIRECTIONS-GRAPHIQUES.md) réalisées, choix à faire. Viendront ensuite une page de service et les réalisations dans la direction retenue.
-4. **Socle Astro** : installation, gabarits, composants de structure, traitement des images, données communes.
-5. **Pages principales** : accueil, services, à propos.
+3. **Direction graphique** : [choisie par Novakom](DIRECTIONS-GRAPHIQUES.md). Reste à la décliner sur une page de service et sur les réalisations.
+4. **Socle Astro** : fait pour l’accueil (gabarit, en-tête, pied de page, images, données communes).
+5. **Pages principales** : accueil construit, à relire. Services et à propos à faire.
 6. **Réalisations et contact** : galerie, avant/après, formulaire, avis.
 7. **Référencement et conformité** : métadonnées, redirections, consentement, textes juridiques.
 8. **Recette** : prévisualisation sur sous-domaine, contrôles mobiles, accessibilité, liens et performance.

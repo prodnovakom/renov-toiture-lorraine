@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Bandeau from '../components/Bandeau.astro';
+import Reperes from '../components/Reperes.astro';
+import Approche from '../components/Approche.astro';
+import Expertises from '../components/Expertises.astro';
+import Engagements from '../components/Engagements.astro';
+import Realisations from '../components/Realisations.astro';
+import Entreprise from '../components/Entreprise.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base
+  titre="Rénovation toiture près de Nancy - Couvreur en Meurthe-et-Moselle (54)"
+  description="Entretien de toiture et de charpente, couverture, zinguerie et isolation de combles près de Nancy (54). Devis gratuit."
+>
+  <Header />
+  <main id="contenu" tabindex="-1">
+    <Bandeau />
+    <Reperes />
+    <Approche />
+    <Expertises />
+    <Engagements />
+    <Realisations />
+    <Entreprise />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

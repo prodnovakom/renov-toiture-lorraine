@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../media-sources/identite/2025/11/logo-renov-toiture-lorraine-1.webp';
+import { navigation, telephone } from '../data/site';
+---
+<header class="entete" data-entete>
+  <div class="conteneur entete-ligne">
+    <a class="logo" href="#contenu"><Image src={logo} alt="Rénov’ Toiture Lorraine, haut de page" width={206} densities={[1, 2]} loading="eager" /></a>
+    <nav id="menu" class="menu" aria-label="Navigation principale" data-menu>
+      <ul>{navigation.map((l) => <li><a href={l.ancre}>{l.titre}</a></li>)}</ul>
+      <a class="menu-tel" href={telephone.lien}>{telephone.affiche}</a>
+      <a class="btn plein menu-devis" href="#contact">Demander un devis</a>
+    </nav>
+    <a class="entete-tel" href={telephone.lien}><span class="numero">{telephone.affiche}</span><span class="appeler" aria-hidden="true">Appeler</span></a>
+    <a class="btn plein entete-devis" href="#contact">Demander un devis</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>Menu</button>
+  </div>
+</header>

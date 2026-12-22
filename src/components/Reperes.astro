@@ -1,0 +1,6 @@
+---
+const reperes = ['Cinq expertises', 'À votre écoute', 'Un interlocuteur unique', 'Devis gratuit'];
+---
+<div class="reperes sombre">
+  <ul class="conteneur" aria-label="Nos repères">{reperes.map((r) => <li><i class="carre" aria-hidden="true"></i>{r}</li>)}</ul>
+</div>

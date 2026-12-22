@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../media-sources/photos/2025/12/renovtoiturelorraine-toit.webp';
+import Repere from './Repere.astro';
+import Fleche from './Fleche.astro';
+import LienFutur from './LienFutur.astro';
+---
+<section id="entreprise" class="entreprise sombre" aria-labelledby="titre-entreprise">
+  <div class="conteneur entreprise-grille">
+    <div>
+      <Repere numero="04" texte="Votre artisan" />
+      <h2 id="titre-entreprise">Ancrés en Lorraine. <br /><span class="jaune">Proches de votre projet.</span></h2>
+    </div>
+    <div class="cadre" data-masque><Image src={photo} alt="Versant de tuiles rouges dominant un paysage de coteaux" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 340px, 92vw" /></div>
+    <div class="entreprise-texte">
+      <p>Implantée à Blainville-sur-l’Eau, Rénov’ Toiture Lorraine accompagne les particuliers et les professionnels dans leurs projets de toiture et d’entretien près de Nancy.</p>
+      <LienFutur page="entreprise" ancre="#entreprise" class="lien">Découvrir l’entreprise<Fleche /></LienFutur>
+    </div>
+  </div>
+</section>

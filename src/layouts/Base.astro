@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import geist from '../assets/fonts/geist-latin-wght-normal.woff2?url';
+import favicon from '../../media-sources/identite/2025/11/cropped-favicon-renov-toiture-lorraine.webp';
+interface Props { titre: string; description: string }
+const { titre, description } = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <!-- À retirer à la mise en ligne. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0a0e10" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/webp" href={favicon.src} />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <slot />
+    <p class="annonce" role="status" data-annonce></p>
+    <script>
+      import '../scripts/interface';
+    </script>
+    <script>
+      import '../scripts/animations';
+    </script>
+  </body>
+</html>

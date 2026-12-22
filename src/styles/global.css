@@ -1,0 +1,338 @@
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(../assets/fonts/geist-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(../assets/fonts/geist-mono-latin-wght-normal.woff2) format("woff2")}
+
+:root{
+  --noir:#0a0e10; --noir-doux:#14191b; --papier:#e9eae5; --blanc:#f1f1ec; --encre:#0c1012;
+  --gris-clair:#b3b9ba; --gris-fonce:#50585b; --jaune:#fdb913; --rouge:#a8260d;
+  --filet-sombre:#ffffff38; --filet-clair:#0c101240;
+  --marge:max(20px,calc((100vw - 1280px)/2));
+  --entete:84px;
+  --doux:cubic-bezier(.2,.7,.2,1);
+}
+@media(max-width:1439px) and (min-width:768px){:root{--marge:max(40px,5.55vw)}}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--entete);-webkit-text-size-adjust:100%;background:var(--noir)}
+body{margin:0;overflow-x:clip;background:var(--noir);color:var(--blanc);font:400 17px/1.55 Geist,Inter,"Helvetica Neue",Arial,sans-serif}
+main:focus{outline:0}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2{font-weight:430;letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(33px,3.3vw,47px)}
+h3{font-weight:480;letter-spacing:-.025em;line-height:1.2}
+.jaune{color:var(--jaune)}
+.conteneur{padding-inline:var(--marge)}
+.sombre{background:var(--noir);color:var(--blanc)}
+.clair{background:var(--papier);color:var(--encre)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--jaune);outline-offset:4px}
+.clair :focus-visible{outline-color:var(--encre)}
+.evitement{position:fixed;left:16px;top:-80px;z-index:60;padding:12px 18px;background:var(--jaune);color:var(--encre)}
+.evitement:focus{top:12px}
+
+/* Petits repères */
+.carre{display:inline-block;flex:none;width:10px;height:10px;background:var(--jaune)}
+.repere{display:flex;align-items:center;gap:12px;margin-bottom:20px;font:400 13px/1.2 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.tiret{width:24px;height:1px;background:currentColor;opacity:.55}
+.coin{position:absolute;width:24px;height:24px;border:solid var(--jaune);pointer-events:none}
+.coin.haut{left:0;top:0;border-width:4px 0 0 4px}
+.coin.bas{right:0;bottom:0;border-width:0 4px 4px 0}
+.insecable{white-space:nowrap}
+.souligne{position:relative;display:inline-block;white-space:nowrap}
+.trait{position:absolute;left:0;right:0;bottom:-.06em;height:5px;background:var(--jaune);transform-origin:0 50%}
+
+/* G. Boutons et liens */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:1px solid transparent;border-radius:2px;font-size:16px;font-weight:480;line-height:1.2;text-align:center;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.btn.plein{background:var(--blanc);color:var(--encre)}
+.btn.contour{border-color:#ffffffb3}
+.btn.noir{background:var(--encre);color:var(--blanc)}
+.btn.plein:hover,.btn.plein:focus-visible,.btn.contour:hover,.btn.contour:focus-visible,.btn.noir:hover,.btn.noir:focus-visible{background:var(--jaune);border-color:var(--jaune);color:var(--encre)}
+.lien{position:relative;display:inline-flex;align-items:center;gap:14px;padding:8px 0;font-size:16px;font-weight:450}
+.lien::after,.lien::before{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;opacity:.6}
+.lien::after{height:2px;background:var(--jaune);opacity:1;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--doux)}
+.lien:hover::after,.lien:focus-visible::after{transform:scaleX(1)}
+.fleche{flex:none;transition:transform .35s var(--doux)}
+a:hover>.fleche,a:focus-visible>.fleche,a:hover .legende .fleche,a:focus-visible .legende .fleche{transform:translateX(7px)}
+
+/* Photographies */
+.cadre{display:block;position:relative;overflow:hidden;border-radius:2px;background:var(--noir-doux)}
+.cadre img{height:100%;object-fit:cover}
+
+/* C. En-tête : hauteur constante, seuls le fond et la taille du logo changent */
+.entete{position:fixed;inset:0 0 auto;z-index:40;height:var(--entete);color:#fff}
+.entete::before,.entete::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.entete::before{height:150%;background:linear-gradient(#0a0e10f2,#0a0e10cc 55%,transparent)}
+.entete::after{background:var(--noir);border-bottom:1px solid var(--filet-sombre)}
+.entete.voile:not(.opaque)::before,.entete.opaque::after{opacity:1}
+.entete-ligne{position:relative;z-index:1;display:flex;align-items:center;height:100%}
+.entete-ligne::after{content:"";position:absolute;left:calc(var(--marge) + 190px);right:var(--marge);top:78px;height:1px;background:#ffffff80;transition:opacity .3s}
+.entete.voile .entete-ligne::after{opacity:0}
+.logo{position:relative;z-index:1;flex:none;align-self:flex-start;width:206px;margin:9px 0 0 6px;transform-origin:0 0;transition:transform .35s var(--doux)}
+.entete.voile .logo{transform:translateY(-3px) scale(.86)}
+.menu{margin-left:clamp(36px,8vw,122px)}
+.menu ul{display:flex;gap:clamp(22px,2.7vw,38px)}
+.menu a:not(.btn),.entete-tel{position:relative;display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:460}
+.menu li a::after,.entete-tel::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--jaune);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--doux)}
+.menu li a:hover::after,.menu li a:focus-visible::after,.entete-tel:hover::after,.entete-tel:focus-visible::after{transform:scaleX(1)}
+.menu-tel,.menu-devis,.burger,.appeler{display:none!important}
+.entete-tel{margin-left:auto;margin-right:30px;white-space:nowrap}
+.entete-devis{min-height:40px;padding:6px 18px}
+
+html:not(.js) .plus{display:none}
+.menu a{white-space:nowrap}
+@media(min-width:1024px) and (max-width:1279px){
+  .logo{width:168px;margin-top:17px}.entete-ligne::after{left:calc(var(--marge) + 154px)}
+  .menu{margin-left:26px}.menu ul{gap:18px}.entete-tel{margin-right:18px}.entete-devis{white-space:nowrap;padding-inline:14px}
+}
+
+/* Bandeau */
+.bandeau{position:relative;height:clamp(600px,77vh,720px);overflow:hidden;background:var(--noir);border-bottom:1px solid var(--filet-sombre)}
+.bandeau-decor{position:absolute;inset:-60px;overflow:hidden;opacity:.85}
+.bandeau-decor img{width:270%;max-width:none;height:100%;object-fit:cover;transform:translateX(-62%) scaleY(1.4);filter:blur(28px) brightness(.62) saturate(.8)}
+.bandeau-photo{position:absolute;inset:0 0 0 calc(50% - 265px);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.bandeau-plan{position:absolute;inset:-9% 0 0;transform-origin:50% 100%;will-change:transform}
+.bandeau-photo img{height:100%;object-fit:cover;object-position:4% 30%}
+.bandeau::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0e10bf,#0a0e1080 38%,transparent 60%),linear-gradient(#0a0e10a6,transparent 24%,transparent 66%,#0a0e10bf)}
+.bandeau-texte{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;padding-top:var(--entete)}
+.metiers{display:flex;flex-wrap:wrap;margin-bottom:22px;font:400 14px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.metiers li+li::before{content:"·";margin:0 1.1em}
+h1{font-size:clamp(44px,5.3vw,78px);line-height:1.04;letter-spacing:-.05em}
+.ligne{display:block;overflow:hidden;padding:0 .08em .12em 0;margin-bottom:-.06em}
+.ouverture-ligne{display:block}
+.bandeau-texte>p{max-width:25em;margin-top:18px;font-size:19px;line-height:1.42}
+.boutons{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:32px}
+.lieux{position:absolute;right:var(--marge);bottom:34px;display:flex;text-shadow:0 1px 10px #000}
+.lieux div+div{margin-left:26px;padding-left:26px;border-left:1px solid #ffffff80}
+.lieux dt{font:400 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.lieux dd{margin-top:4px;font-size:16px}
+.bandeau>.coin{z-index:1;right:22px;bottom:20px}
+
+/* A. Ouverture : une seconde au total, en CSS pur */
+@media(prefers-reduced-motion:no-preference){
+  .ouverture-ligne{animation:ligne .7s var(--doux) backwards;animation-delay:calc(var(--rang)*.1s)}
+  .ouverture{animation:montee .6s var(--doux) backwards;animation-delay:calc(var(--rang)*.12s + .02s)}
+}
+@keyframes ligne{from{transform:translateY(105%)}}
+@keyframes montee{from{opacity:0;transform:translateY(16px)}}
+
+/* Repères */
+.reperes ul{display:flex}
+.reperes li{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:16px;margin:22px 0;min-height:36px;font-size:17px;font-weight:440}
+.reperes li:first-child{justify-content:flex-start}.reperes li:last-child{justify-content:flex-end;padding-right:4%}
+.reperes li+li{border-left:1px solid var(--filet-sombre)}
+.reperes::after{content:"";display:block;height:1px;margin-inline:var(--marge);background:var(--filet-sombre)}
+
+/* D. Approche */
+.approche{padding-block:88px 0}
+.approche .conteneur::after{content:"";display:block;height:1px;margin-top:80px;background:var(--filet-sombre)}
+.approche-grille{display:grid;grid-template-columns:minmax(0,1.59fr) minmax(0,1fr);gap:44px 52px}
+.approche h2,.expertises h2{font-size:clamp(33px,3.7vw,53px)}
+.approche-texte{padding-left:46px;border-left:1px solid var(--filet-sombre);color:var(--blanc)}
+.approche .accent{color:var(--jaune)}
+.approche-photo{aspect-ratio:2.05}
+.approche-photo img{object-position:50% 72%}
+.points{align-self:center}
+.points li{display:flex;align-items:center;gap:34px;padding:27px 0;border-bottom:1px solid var(--filet-sombre);font-size:19px}
+
+/* E. Expertises */
+.expertises{position:relative}
+.expertises .conteneur{position:relative;padding-block:72px 96px}
+.expertises-grille{margin-top:40px}
+.expertise{border-bottom:1px solid var(--filet-sombre)}
+.expertise button{display:flex;align-items:center;width:100%;min-height:64px;padding:10px 0;border:0;background:none;text-align:left;letter-spacing:inherit;cursor:pointer}
+.expertise .num{flex:none;width:54px;color:var(--jaune);font-size:16px;font-weight:500;letter-spacing:0}
+.expertise .nom{font-size:24px;transition:color .3s,transform .4s var(--doux)}
+.detail p{font-size:16px;line-height:1.5}
+.plus{position:relative;flex:none;width:16px;height:16px;margin-left:auto}
+.plus::before,.plus::after{content:"";position:absolute;inset:7px 0;background:currentColor;transition:transform .3s}
+.plus::after{transform:rotate(90deg)}
+.expertise.active .plus::after{transform:none}
+.expertises-photos{display:none}
+.detail-photo{aspect-ratio:3/2;margin-top:20px}
+.detail-contenu{padding:2px 0 28px}
+.js .expertise:not(.active) .detail{display:none}
+
+@media(min-width:1024px){
+  .js .plus,.js .detail-photo{display:none}
+  .detail-photo{max-width:420px}
+  .js .expertises-grille{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:48px;align-items:start}
+  .js .expertises-photos{display:block;position:relative}
+  .js .expertises-photos .cadre{height:clamp(340px,52vh,460px)}
+  .vue{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .45s ease,transform .7s var(--doux)}
+  .vue.active{opacity:1;transform:none;z-index:1}
+  /* Le détail partage la ligne du titre, comme sur la maquette. La hauteur totale de la liste est constante. */
+  .js .expertises-liste{height:clamp(340px,52vh,460px);display:flex;flex-direction:column}
+  .js .expertise{position:relative;flex:1 1 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;overflow:hidden;transition:flex-grow .45s var(--doux)}
+  .js .expertise.active{flex-grow:3.4}
+  .js .expertise:first-child{border-top:1px solid var(--filet-sombre)}
+  .js .expertise h3,.js .expertise button{height:100%}
+  .js .expertise button{min-height:44px;padding:0}
+  .js .expertise:not(.active) h3{grid-column:1/-1}
+  .js .expertise:not(.active) .nom{color:var(--gris-clair)}
+  .js .expertise .nom{transform-origin:0 50%}
+  .js .expertise.active .nom{transform:scale(1.1)}
+  .js .expertise:not(.active) button:hover .nom{color:#fff;transform:translateX(6px)}
+  .js .expertise button:focus-visible{outline-offset:-3px}
+  .js .detail-contenu{padding:4px 0 4px 32px;border-left:1px solid var(--filet-sombre)}
+  .js .detail p{font-size:15px;line-height:1.45}
+  .js .detail .lien{margin-top:4px;font-size:15px}
+  /* Pilotée par le défilement : un écran + 1,6 écran de parcours */
+  .expertises.pilotee{height:260vh}
+  .pilotee .expertises-ecran{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .pilotee .conteneur{padding-block:calc(var(--entete) + 12px) 24px}
+  /* Le vide au-dessus du titre centré est repris sur la section précédente */
+  .approche:has(+.pilotee) .conteneur::after{margin-top:56px}
+  .expertises.pilotee{margin-top:-48px}
+  .approche{position:relative;z-index:1}
+}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .expertise.active .detail-contenu{animation:montee .45s .08s var(--doux) backwards}
+}
+
+/* Engagements */
+.engagements{padding-block:88px 72px}
+.engagements-grille{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,2.5fr);gap:48px}
+.engagements ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.engagements li{padding:0 20px 8px 32px;border-left:1px solid var(--filet-clair)}
+.engagements li:last-child{padding-right:0}
+.engagements .num{font:400 13px/1 "Geist Mono",ui-monospace,monospace}
+.engagements h3{margin:14px 0 10px;font-size:22px}
+.engagements li p{color:var(--gris-fonce);font-size:16px;line-height:1.5}
+
+/* Réalisations */
+.realisations{padding-block:0 96px}
+.realisations-grille{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.24fr);gap:24px;padding-top:72px}
+.realisations-grille::before{content:"";position:absolute;top:0;left:var(--marge);right:var(--marge);height:1px;background:var(--filet-clair)}
+.realisations h2{margin-bottom:36px}
+.realisations ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.realisation{display:block}
+.realisation .cadre{aspect-ratio:1.42}
+.realisation .cadre img{transition:scale .7s var(--doux)}
+.realisation:hover img,.realisation:focus-visible img{scale:1.04}
+.legende{display:flex;align-items:center;gap:20px;padding-top:14px;font-size:17px;font-weight:450}
+
+/* Entreprise */
+.entreprise{padding-block:88px}
+.entreprise-grille{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr) minmax(0,1.12fr);gap:40px;align-items:center}
+.entreprise .cadre{aspect-ratio:1.35}
+.entreprise-texte{padding-left:40px;border-left:1px solid var(--filet-sombre)}
+.entreprise-texte p{margin-bottom:16px;color:#dfe2e0}
+
+/* Contact */
+.contact{padding-block:88px 96px}
+.contact-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px}
+.contact-tel{display:inline-flex;align-items:center;gap:26px;margin:40px 0 10px;font-size:clamp(32px,3vw,42px);font-weight:450;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;text-decoration:underline 2px transparent;text-underline-offset:8px;transition:text-decoration-color .25s}
+.contact-tel:hover,.contact-tel:focus-visible{text-decoration-color:var(--jaune)}
+.contact-tel .carre{width:14px;height:14px}
+.contact form{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;padding-left:56px;border-left:1px solid var(--filet-clair)}
+.large{grid-column:1/-1}
+.champ label{display:block;font-size:15px;font-weight:480}
+.champ label span{color:var(--gris-fonce);font-weight:400}
+.champ input,.champ textarea{display:block;width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid #0c1012a6;border-radius:0;background:none;font-size:17px}
+.champ textarea{margin-top:8px;padding:12px;border:1px solid #0c1012a6;resize:vertical}
+.champ :is(input,textarea):focus-visible{outline:0;border-color:var(--encre);box-shadow:0 2px 0 var(--encre)}
+.champ [aria-invalid=true]{border-color:var(--rouge);box-shadow:0 1px 0 var(--rouge)}
+.erreur{min-height:22px;padding-top:4px;color:var(--rouge);font-size:14px;line-height:1.3}
+.retour:not(:empty){padding:14px 16px;border-left:4px solid var(--jaune);background:#fff}
+
+/* Pied de page */
+.pied{padding-block:56px 48px;font-size:15px}
+.pied-grille{position:relative;display:grid;grid-template-columns:1.3fr 1.35fr 1.1fr 1.3fr 1fr;gap:32px}
+.pied-logo{width:166px;margin-left:6px}
+.pied-grille>nav:first-of-type,.pied-legal{padding-left:32px;border-left:1px solid var(--filet-sombre)}
+.pied h2{margin-bottom:8px;font-size:16px;font-weight:480;letter-spacing:-.01em}
+.pied li a{display:inline-block;padding:4px 0;color:var(--gris-clair);text-decoration:underline 1px transparent;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.pied li a:hover,.pied li a:focus-visible{color:#fff;text-decoration-color:var(--jaune)}
+.pied-tel{display:inline-flex;align-items:center;gap:14px;padding:4px 0;font-size:18px;font-weight:460;white-space:nowrap}
+.pied-tel:hover{color:var(--jaune)}
+.pied p{margin-top:12px;color:var(--gris-clair)}
+.pied .coin{right:calc(var(--marge) - 14px);bottom:-16px}
+
+.annonce{position:fixed;left:50%;bottom:28px;z-index:50;max-width:calc(100% - 40px);width:max-content;padding:14px 22px;background:var(--jaune);color:var(--encre);font-weight:480;transform:translateX(-50%);visibility:hidden}
+.annonce.visible{visibility:visible}
+
+@media(max-width:1023px){
+  :root{--entete:72px}
+  .js .burger{display:inline-flex!important}
+  .burger{align-items:center;justify-content:center;min-width:84px;min-height:44px;padding:0 14px;border:1px solid #ffffff99;border-radius:2px;background:#0a0e1080;font-size:16px;font-weight:480;cursor:pointer}
+  .appeler{display:inline!important}.numero{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .entete-devis{display:none}
+  .entete-tel{margin-right:12px;padding:0 14px;background:var(--blanc);color:var(--encre);border-radius:2px}
+  .entete-tel::after{display:none}
+  .entete-ligne::after{display:none}
+  .logo{width:146px;margin:7px 0 0}
+  .entete.voile .logo{transform:none}
+  .js .menu{position:fixed;inset:var(--entete) 0 0;margin:0;padding:12px var(--marge) 32px;overflow:auto;background:var(--noir);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+  .menu-ouvert .menu{visibility:visible;opacity:1}
+  .menu-ouvert,.menu-ouvert body{overflow:hidden}
+  .menu-ouvert .entete::after{opacity:1}
+  .js .menu ul{display:block}
+  .js .menu li{border-bottom:1px solid var(--filet-sombre)}
+  .js .menu li a{width:100%;min-height:68px;font-size:28px;letter-spacing:-.03em}
+  .js .menu li a::after{display:none}
+  .js .menu-tel{display:flex!important;margin-top:20px;font-size:24px!important}
+  .js .menu-devis{display:flex!important;margin-top:16px}
+  /* Sans JavaScript, le menu reste affiché en une ligne sous l’en-tête */
+  html:not(.js) .menu{position:absolute;top:100%;left:0;right:0;margin:0;padding:0 var(--marge);background:var(--noir)}
+  html:not(.js) .menu ul{flex-wrap:wrap;gap:0 18px}
+  html:not(.js) .entete{position:absolute}
+
+  .approche-grille,.engagements-grille,.realisations-grille,.contact-grille{grid-template-columns:minmax(0,1fr)}
+  .approche-grille{gap:28px}
+  .approche-texte{padding-left:22px}
+  .points{align-self:auto}.points li{gap:20px;padding:20px 0}
+  .reperes ul{display:grid;grid-template-columns:1fr 1fr;padding-block:12px}
+  .reperes li:is(:first-child,:last-child,:nth-child(n)){justify-content:flex-start;margin:0;padding:12px 0;border:0;gap:12px;font-size:16px}
+  .entreprise-grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .entreprise-grille>div:first-child{grid-column:1/-1}
+  .entreprise-texte{padding-left:28px}
+  .contact form{padding:0;border:0}
+  .pied-grille{grid-template-columns:1fr 1fr 1fr}
+  .pied-logo{grid-column:1/-1;margin:0 0 8px}
+  .pied-grille>nav:first-of-type,.pied-legal{padding:0;border:0}
+  .pied-legal{grid-column:1/-1;display:flex;gap:28px;padding-top:16px;border-top:1px solid var(--filet-sombre)}
+  .bandeau{height:auto;padding-bottom:0}
+  .bandeau-decor{display:none}
+  .bandeau-photo{position:relative;inset:auto;height:min(98vw,430px);-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+  .bandeau-plan{inset:0}
+  .bandeau-photo img{object-position:40% 20%}
+  .bandeau::after{background:linear-gradient(#0a0e1099,transparent 110px)}
+  .bandeau-texte{height:auto;margin-top:-64px;padding-top:0;padding-bottom:32px}
+  .bandeau>.coin{right:14px;bottom:14px}
+}
+@media(min-width:600px) and (max-width:1023px){
+  .bandeau-photo{height:560px}
+  .bandeau-texte{margin-top:-90px}
+  h1{font-size:64px}
+  .lieux{position:static;margin-top:34px}
+}
+@media(max-width:767px){
+  .engagements,.entreprise,.contact{padding-block:64px}
+  .approche{padding-top:64px}.approche .conteneur::after{margin-top:48px}
+  .realisations{padding-bottom:64px}.realisations-grille{padding-top:56px}
+  .expertises .conteneur{padding-block:56px 64px}.expertises-grille{margin-top:24px}
+  .metiers{margin-bottom:14px;font-size:12px;letter-spacing:.03em}.metiers li+li::before{margin:0 .6em}
+  h1{font-size:clamp(35px,11.4vw,56px)}
+  .bandeau-texte>p{margin-top:12px;font-size:18px}
+  .boutons{width:100%;margin-top:24px;gap:12px}.boutons .btn{flex:1 1 100%}
+  .lieux{position:static;margin-top:28px;padding-right:24px}
+  .lieux div+div{margin-left:18px;padding-left:18px}.lieux dd{font-size:15px}
+  .approche-photo{aspect-ratio:1.45}
+  .engagements ol{grid-template-columns:minmax(0,1fr);gap:28px}.engagements li{padding:0 0 0 20px}
+  .entreprise-grille{grid-template-columns:minmax(0,1fr);gap:28px}.entreprise-texte{padding-left:20px}
+  .pied-grille{grid-template-columns:1fr 1fr}.pied-legal{flex-wrap:wrap;gap:8px 28px}
+}
+@media(max-width:559px){
+  .realisations ul,.contact form{grid-template-columns:minmax(0,1fr)}
+  .contact form{gap:12px}
+}
+@media(max-width:359px){.metiers{font-size:11px;letter-spacing:0}.metiers li+li::before{margin:0 .35em}.reperes li{font-size:14px;gap:8px}.lieux dd{font-size:14px}.logo{width:120px;margin-top:12px}.burger,.entete-tel{min-width:0;padding:0 10px}.contact-tel{gap:14px}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:1024px){.vue{transform:none}}

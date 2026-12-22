@@ -9,7 +9,8 @@ ChatGPT assure le pilotage et les revues. Claude Code réalise le développement
 - `docs/project/BRIEF.md` : synthèse du projet et de l’existant
 - `docs/project/PLAN-REALISATION.md` : arborescence, composants, ordre des lots
 - `docs/project/POINTS-A-VALIDER.md` : incohérences et questions ouvertes
-- `docs/project/DIRECTIONS-GRAPHIQUES.md` : deux propositions d’accueil, choix en attente
+- `docs/project/DIRECTIONS-GRAPHIQUES.md` : direction retenue, propositions A et B archivées
+- `docs/project/ANIMATIONS-ACCUEIL.md` : effets, réglages et vérifications de l’accueil
 - `docs/project/INVENTAIRE-PAGES.csv` et `docs/project/contenus-existants/` : pages et textes
 - `docs/project/INVENTAIRE-MEDIAS.csv` et `media-sources/` : médias
 
@@ -20,7 +21,8 @@ ChatGPT assure le pilotage et les revues. Claude Code réalise le développement
 - Toutes les photos actuelles sont validées par le client : les conserver et les réutiliser.
 - Les textes sont globalement conservés.
 - Novakom assure les mises à jour : pas d’administration client.
-- La direction graphique reste à définir. Ne pas la fixer sans validation.
+- Direction graphique retenue par Novakom : maquette inspirée de Workline (fonds presque noirs, sections gris clair, accents jaunes, Geist). L’accueil fait référence pour les autres pages.
+- Animations : GSAP et ScrollTrigger, défilement natif. Un contenu ne doit jamais dépendre d’une animation pour être visible.
 
 ## Règles de travail
 
@@ -41,4 +43,4 @@ ChatGPT assure le pilotage et les revues. Claude Code réalise le développement
 
 ## Environnement constaté le 22/12/2026
 
-Git 2.50.1, Node 22.23.5, npm 10.9.9. Astro n’est pas encore installé.
+Git 2.50.1, Node 22.23.5, npm 10.9.9. Astro 7.5.3, GSAP 3.15.1. Commandes : voir `README.md`.

@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { expertises } from '../data/site';
+import Repere from './Repere.astro';
+import Fleche from './Fleche.astro';
+import LienFutur from './LienFutur.astro';
+---
+<section id="services" class="expertises sombre" aria-labelledby="titre-expertises" data-expertises>
+  <div class="expertises-ecran">
+    <div class="conteneur">
+      <Repere numero="01" texte="Nos expertises" />
+      <h2 id="titre-expertises">Cinq expertises. <span class="jaune">Une même exigence.</span></h2>
+      <div class="expertises-grille">
+        <ol class="expertises-liste">
+          {expertises.map((e, i) => (
+            <li class:list={['expertise', { active: i === 0 }]} data-expertise>
+              <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`detail-${e.id}`} id={`choix-${e.id}`}><span class="num" aria-hidden="true">{`0${i + 1}`}</span><span class="nom">{e.titre}</span><i class="plus" aria-hidden="true"></i></button></h3>
+              <div class="detail" id={`detail-${e.id}`}>
+                <div class="detail-contenu">
+                  <p>{e.texte}</p>
+                  <LienFutur page={e.id} ancre="#contact" class="lien">Découvrir cette expertise<span class="sr"> : {e.titre}</span><Fleche /></LienFutur>
+                  <div class="cadre detail-photo"><Image src={e.image} alt={e.alt} widths={[480, 800]} sizes="92vw" style={`object-position:${e.cadrage}`} /></div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="expertises-photos">
+          <div class="cadre">
+            {expertises.map((e, i) => (
+              <div class:list={['vue', { active: i === 0 }]} data-vue aria-hidden={i === 0 ? undefined : 'true'}><Image src={e.image} alt={e.alt} widths={[600, 900, 1200]} sizes="(min-width: 1024px) 820px, 1px" style={`object-position:${e.cadrage}`} /></div>
+            ))}
+          </div>
+          <i class="coin haut" aria-hidden="true"></i><i class="coin bas" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

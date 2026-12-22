@@ -13,7 +13,7 @@ Refondre le site de Renov Toiture Lorraine en conservant ses contenus, ses photo
 | Mises à jour | Assurées par Novakom, sans administration client |
 | Photos | Toutes validées par le client, à réutiliser |
 | Textes | Globalement conservés, changements importants signalés |
-| Direction graphique | À définir |
+| Direction graphique | Maquette inspirée de Workline, retenue par Novakom : voir [DIRECTIONS-GRAPHIQUES.md](DIRECTIONS-GRAPHIQUES.md) |
 | Sous-domaine et accès de publication | À configurer |
 
 ## L’entreprise

@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../media-sources/photos/2025/12/renovtoiturelorraine-a-propos.webp';
+---
+<section class="bandeau" data-bandeau>
+  <!-- Le même décor, flouté et assombri, prolonge la photo à gauche sans la retoucher. -->
+  <div class="bandeau-decor" aria-hidden="true"><Image src={portrait} alt="" width={480} loading="eager" /></div>
+  <div class="bandeau-photo">
+    <div class="bandeau-plan" data-parallaxe>
+      <Image src={portrait} alt="Portrait d’un homme en extérieur, regardant vers une toiture, tuiles et végétation à l’arrière-plan" widths={[480, 800, 1200]} sizes="(min-width: 768px) 1200px, 125vw" loading="eager" fetchpriority="high" />
+    </div>
+  </div>
+  <div class="conteneur bandeau-texte">
+    <ul class="metiers ouverture" style="--rang:0"><li>Toiture</li><li>Charpente</li><li>Zinguerie</li><li>Isolation</li></ul>
+    <h1>
+      <span class="ligne"><span class="ouverture-ligne" style="--rang:0">Votre toiture.</span></span>
+      {' '}<span class="ligne jaune"><span class="ouverture-ligne" style="--rang:1">Notre savoir-faire.</span></span>
+    </h1>
+    <p class="ouverture" style="--rang:2">Les spécialistes de la rénovation et de l’entretien de toiture près de Nancy.</p>
+    <div class="boutons ouverture" style="--rang:3">
+      <a class="btn plein" href="#contact">Demander un devis</a>
+      <a class="btn contour" href="#realisations">Voir nos réalisations</a>
+    </div>
+    <dl class="lieux">
+      <div><dt>Implantation</dt><dd>Blainville-sur-l’Eau</dd></div>
+      <div><dt>Intervention</dt><dd>Nancy et alentours</dd></div>
+    </dl>
+  </div>
+  <i class="coin bas" aria-hidden="true"></i>
+</section>

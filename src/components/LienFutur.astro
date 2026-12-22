@@ -1,0 +1,12 @@
+---
+/**
+ * Lien vers une page qui n’existe pas encore.
+ * Tant que `pagePrete` est faux, il mène à une ancre de l’accueil et signale que la page est en préparation.
+ * L’adresse définitive reste portée par data-page-future.
+ */
+import { pagesFutures, type PageFuture } from '../data/site';
+interface Props { page: PageFuture; ancre?: string; pagePrete?: boolean; class?: string }
+const { page, ancre = '#contenu', pagePrete = false, class: classe } = Astro.props;
+const url = pagesFutures[page];
+---
+<a href={pagePrete ? url : ancre} class={classe} data-page-future={pagePrete ? undefined : url}><slot /></a>

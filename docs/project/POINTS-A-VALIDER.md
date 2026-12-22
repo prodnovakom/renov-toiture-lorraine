@@ -68,9 +68,33 @@ Toutes les photos sont validées et seront conservées. Ces points concernent le
 ## 6. Informations nécessaires pour la suite
 
 1. Réponses du client aux incohérences de la partie 1.
-2. Direction graphique, et logo vectoriel si disponible (seule une version WebP est publique).
+2. Logo vectoriel si disponible (seule une version WebP est publique).
 3. Photos originales, si le client ou Novakom les possède en meilleure définition.
 4. Adresse e-mail qui reçoit les demandes, et affichage ou non de l’adresse postale et d’un e-mail.
 5. Services à conserver : Google Ads, Analytics, Tag Manager, Dexem, Trustindex.
 6. Sort des pages Actualités, catégorie Actualités et `/coming-soon/` : reprise, suppression ou redirection. Rien n’est acté.
 7. Sous-domaine de prévisualisation et accès o2switch, à transmettre hors du dépôt.
+
+## 7. Accueil Astro : textes modifiés, à relire
+
+| Élément | Site actuel | Nouvel accueil |
+|---|---|---|
+| Titre principal (H1) | « Les spécialistes de la rénovation et de l’entretien de toiture près de Nancy » | « Votre toiture. Notre savoir-faire. » (maquette). L’ancien titre devient le texte d’introduction. |
+| Réparer | « Notre leitmotiv : réparer plutôt que remplacer » | « Réparer plutôt que remplacer. » en titre, paragraphe repris presque mot pour mot |
+| Services | Un paragraphe par service | Mêmes informations, raccourcies. « Nettoyage » est placé dans la description du traitement de toiture. |
+| Engagements | « Collaborer avec nous, c’est bénéficier : » | « Votre habitat, entre de bonnes mains. », textes raccourcis |
+| Entreprise | Ancienneté, Grand Est et France entière | Implantation à Blainville-sur-l’Eau et intervention près de Nancy seulement |
+| Description pour Google | « Devis gratuit, intervention rapide, garantie décennale. » | « Devis gratuit. » Le reste attend confirmation. |
+| Réalisations | Légendes tirées des noms de fichiers | « Traitement de toiture », « Couverture en bac acier » |
+
+À arbitrer :
+
+- **Référencement** : le nouveau H1 ne contient plus ni « rénovation » ni « Nancy ». La phrase d’origine reste juste en dessous, mais son poids est moindre.
+- **Mot en jaune** : la maquette met « remplacer. » en valeur, alors que le message porte sur « Réparer ». La maquette est suivie, l’inversion est simple.
+- **Contenus absents de l’accueil** : avis Google, liste des départements, Velux et ravalement de façade, bloc « Prendre rendez-vous », réseaux sociaux. La maquette ne les prévoit pas.
+- **Portrait** : il occupe maintenant tout le premier écran. L’accord de la personne (partie 5) devient prioritaire.
+- **Formulaire** : les champs sont vérifiés, mais rien n’est envoyé et la page le dit. Il manque l’adresse de réception, la configuration SMTP et la mention sur les données personnelles.
+
+## 8. Point technique
+
+`npm audit` signale 4 alertes modérées, toutes liées à `css-what`, une dépendance indirecte d’Astro par `svgo`. Elle ne sert qu’à la construction et n’est pas envoyée aux visiteurs. Le correctif proposé ramènerait Astro à une version 5 : il n’est pas appliqué. À revoir lors des mises à jour d’Astro.

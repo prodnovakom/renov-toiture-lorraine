@@ -1,0 +1,7 @@
+---
+/** Découpe un texte en mots pour la mise en évidence au défilement. Les espaces restent de vrais espaces. */
+interface Props { texte: string; accent?: boolean }
+const { texte, accent = false } = Astro.props;
+const mots = texte.split(' ');
+---
+{mots.map((mot, i) => <Fragment><span class:list={['mot', { accent }]}>{mot}</span>{i < mots.length - 1 ? ' ' : ''}</Fragment>)}

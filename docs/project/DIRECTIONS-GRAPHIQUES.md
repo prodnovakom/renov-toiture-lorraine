@@ -1,6 +1,23 @@
 # Directions graphiques
 
-Deux propositions d’accueil pour choisir la direction du futur site. Ce sont des prototypes HTML/CSS : aucun suivi, aucun formulaire, aucune ressource chargée depuis un service externe.
+## Direction retenue
+
+Novakom a retenu une troisième direction, fondée sur une maquette inspirée de [Workline](https://worklinetemp.framer.website/). Elle remplace les propositions A et B. L’accueil construit dans `src/` en est la référence.
+
+- **Couleurs** : noir `#0a0e10`, gris clair `#e9eae5`, jaune `#fdb913` pour les accents. Le rouge n’apparaît que dans le logo et les messages d’erreur.
+- **Typographie** : Geist pour les textes, Geist Mono pour les petits repères. Polices libres (SIL Open Font License), hébergées dans `src/assets/fonts/`.
+- **Grille** : contenu de 1280 px, identique de l’en-tête au pied de page.
+- **Repères** : carrés et coins jaunes, traits fins, sections numérotées de 00 à 05.
+- **Mouvement** : voir [ANIMATIONS-ACCUEIL.md](ANIMATIONS-ACCUEIL.md).
+
+Écarts volontaires avec la maquette :
+
+- la section Engagements porte le numéro 02 et son propre nom, la maquette répétait « 01 Nos expertises » ;
+- le portrait est affiché plus grand, car la photo d’origine est cadrée plus serré que sur la maquette. Son décor est prolongé à gauche par la même photo, floutée et assombrie en CSS.
+
+# Archives : propositions A et B
+
+Non retenues, conservées pour mémoire. Ce sont des prototypes HTML/CSS : aucun suivi, aucun formulaire, aucune ressource chargée depuis un service externe.
 
 ## Consulter les prototypes
 
@@ -77,7 +94,7 @@ Toutes sont déjà affichées sur le site actuel et chargées depuis `media-sour
 | `2026/01/traitement-de-toiture-hydrofuge-renov-toiture-lorraine.webp` | | Traitement de toiture |
 | `2026/01/renovtoiturelorraine-traitement-charpente-1.webp` | | Charpente |
 
-La colonne `emplacement_reutilisation` de l’inventaire sera remplie lors de l’intégration, une fois la direction choisie.
+La colonne `emplacement_reutilisation` de l’inventaire ne concerne que le site Astro, pas ces prototypes.
 
 ## Textes
 
@@ -94,7 +111,6 @@ Aucun avis, chiffre, garantie ou certification n’a été ajouté.
 
 ## Informations en attente
 
-- **Choix de la direction** : A, B, ou A avec certains éléments de B.
 - **Comparateurs avant/après** : absents des prototypes tant que les paires contestées ne sont pas confirmées.
 - **Portrait** (direction A) : identité et accord de la personne à confirmer. Il est affiché sans nom.
 - **Ancienneté, avis, zone** : voir [POINTS-A-VALIDER.md](POINTS-A-VALIDER.md).
